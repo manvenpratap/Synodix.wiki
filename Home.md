@@ -15,8 +15,8 @@ Synodix unifies high-precision modern astrometry (Swiss Ephemeris 2.10 and NASA 
 | **[Nine Traditions Engine](Nine-Traditions-Engine)** | Mathematical models for 9 astrological cultures | Western, Vedic, BaZi, Zi Wei, Maya, Tibetan, Persian, Egyptian, Māori |
 | **[Consensus Matrix](Consensus-Matrix)** | Cross-tradition triangulation mathematics | 9 Life Domains, 3 Clusters, Prominence, Polarity, Divergence |
 | **[API Reference](API-Reference)** | REST API endpoints, schemas, and sequence flow | `POST /api/compute-chart`, Invariant guarantees |
-| **[Data Pipelines](Data-Pipelines)** | Ingestion, transformation, and distribution pipeline | Ingest $rightarrow$ Audit $rightarrow$ Core $rightarrow$ Synthesis $rightarrow$ UI |
-| **[State Lifecycle](State-Lifecycle)** | Verification state transitions and failure modes | Telemetry $rightarrow$ Ephemeris $rightarrow$ Cusp Sweep $rightarrow$ Verified |
+| **[Data Pipelines](Data-Pipelines)** | Ingestion, transformation, and distribution pipeline | Ingest $-->$ Audit $-->$ Core $-->$ Synthesis $-->$ UI |
+| **[State Lifecycle](State-Lifecycle)** | Verification state transitions and failure modes | Telemetry $rightarrow$ Ephemeris $-->$ Cusp Sweep $-->$ Verified |
 | **[Runbooks & Operations](Runbooks)** | Developer quickstart, pipeline automation, deployment | `./pipeline.sh`, Docker, Testing, Release gates |
 
 ---
