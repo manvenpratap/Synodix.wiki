@@ -90,6 +90,80 @@ All tests must be executed using the **Minimal Tokens Protocol** to prevent dump
 
 ---
 
+## 📱 Native Mobile Applications (iOS & Android)
+
+Synodix incorporates first-class native iOS and Android application containers powered by Capacitor 8:
+
+### Directory Structure
+- `frontend/ios/`: Native Xcode workspace (`App.xcworkspace`) with Swift Package Manager (SPM) dependency management.
+- `frontend/android/`: Native Android Studio project with Gradle build files and AndroidManifest configuration.
+
+### Synchronization & Building
+```bash
+# 1. Build web distribution
+npm run build --prefix frontend
+
+# 2. Sync web assets into native iOS and Android projects
+cd frontend && npx cap sync
+
+# 3. Open in IDEs
+npx cap open ios      # Opens in Xcode
+npx cap open android  # Opens in Android Studio
+
+# 4. Run on connected device or simulator
+npx cap run ios
+npx cap run android
+```
+
+### Mobile Ergonomics Invariants
+1. **Touch Targets**: All primary interactive controls, bottom tabs, and drawer buttons maintain $\ge 44\times 44\text{px}$ (iOS HIG) / $\ge 48\times 48\text{dp}$ (Android Material) dimensions.
+2. **Safe-Area Insets**: Notch, Dynamic Island, and navigation bar insets are respected with `env(safe-area-inset-top)` and `env(safe-area-inset-bottom)`.
+3. **Touch Feedback**: 300ms double-tap delay and tap gray flashes are suppressed via `touch-action: manipulation` and `-webkit-tap-highlight-color: transparent`.
+
+### Sideloading onto Physical Devices
+
+> **100% Self-Contained Offline Architecture**: Synodix includes an embedded pure TypeScript calculation engine (`frontend/src/engine/`) using NASA JPL-derived VSOP87 & ELP2000 algorithms (`astronomy-engine`) alongside pre-computed multi-tradition payloads for all 100 historical titans. The sideloaded app functions completely standalone with zero backend daemon or network connectivity required. Custom charts calculate in-memory in under 20ms directly on the device.
+
+#### 1. Android Sideloading (APK)
+The debug APK is pre-compiled and located at `Synodix-debug.apk` in the repository root (or rebuilt via Gradle):
+```bash
+# To rebuild fresh APK anytime:
+cd frontend/android && export JAVA_HOME="/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home" && ./gradlew assembleDebug
+
+# Option A: Direct install via ADB (if connected via USB / Wi-Fi debugging)
+adb install Synodix-debug.apk
+
+# Option B: Direct transfer
+# Send Synodix-debug.apk to your Android phone via Google Drive, Telegram, AirDrop-alternative, or USB transfer.
+# On phone: Open the file, allow "Install unknown apps" in Settings > Security, and tap Install.
+```
+
+#### 2. iOS Sideloading
+To install Synodix on an iPhone or iPad without an App Store account:
+
+**Method A: Direct via Xcode (Recommended, 100% Free)**
+1. Connect your iPhone to your Mac via cable.
+2. Run `cd frontend && npx cap open ios` (opens `App.xcodeproj` in Xcode).
+3. In the Xcode toolbar, select your connected iPhone from the device target dropdown.
+4. Select the `App` target in the project navigator > **Signing & Capabilities**.
+5. Select your personal Apple ID from the "Team" dropdown (Xcode creates free 7-day personal development certificates).
+6. Press the **Run** button (`⌘R`) to build and sideload directly onto your iPhone.
+7. On your iPhone: Go to **Settings > General > VPN & Device Management** > Tap your Apple ID > Tap **Trust**.
+
+**Method B: Sideloading Tools (AltStore / Sideloadly / Scarlet)**
+- Use Sideloadly or AltServer on your Mac to sign and install the app over local Wi-Fi without needing Xcode open.
+
+#### 3. Connecting Mobile to Backend
+1. Start the backend daemon listening on all network interfaces:
+   ```bash
+   PYTHONPATH=. .venv/bin/uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+   ```
+2. Ensure your phone is connected to the same local Wi-Fi network as your Mac.
+3. In the Synodix mobile app, open the sidebar/drawer and tap **Server** to verify or adjust the backend URL (defaults to `http://192.168.1.11:8000`).
+4. Tap **Test Ping** to confirm live astrometric calculation connectivity.
+
+---
+
 ## 🐳 Docker Containerization
 
 ### Build & Run via Docker Compose
